@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Choose Your Food — Demo</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #fbfbfc;
+      --card-bg: #ffffff;
+      --muted: #7a7a85;
+      --accent: #2ac2a8; 
+      --pink: #ff577f;
+      --shadow: 0 10px 30px rgba(20,20,40,0.06);
+      --radius: 14px;
+      --max-w: 1200px;
+    }
+    *{
+      box-sizing:border-box;
+    }
+    html,body{
+      height:100%;
+    }
+    body{
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      margin:0;
+      background:var(--bg);
+      color:#111;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:40px 20px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .site{
+      width:100%;
+      max-width:var(--max-w);
+    }
+
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:32px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .logo{
+      width:36px;
+      height:36px;
+      border-radius:8px;
+      background:linear-gradient(135deg,#2ac2a8,#50e0b9);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      box-shadow: var(--shadow);
+    }
+    nav{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      color: #6b6b75;
+      font-size:14px;
+    }
+    nav a{ 
+      text-decoration:none;
+      color:inherit;
+      opacity:0.9; 
+    }
+    .auth{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      ;}
+    .btn-sign{
+      background:linear-gradient(90deg,var(--accent),#6de2c9);
+      border:none;
+      padding:8px 14px;
+      border-radius:10px;
+      color:white;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow: 0 8px 20px rgba(42,194,168,0.18);
+    }
+
+    .hero{
+      text-align:center;
+      margin:20px 0 30px;
+    }
+    .hero h1{
+      font-size:44px;
+      margin:0;
+      letter-spacing:-0.02em;
+      font-weight:800;
+    }
+    .hero h1 .accent{ 
+      color:var(--accent);
+    }
+
+       .toolbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:18px;
+      color: #6b6b75;
+      font-size:14px;
+    }
+    .sort{
+      background:#fff;
+      border-radius:10px;
+      padding:8px 12px;
+      border:1px solid rgba(200,200,210,0.6);
+      box-shadow: 0 6px 18px rgba(20,20,40,0.03);
+    }
+
+        .grid{
+      display:grid;
+      grid-template-columns: repeat(4,1fr);
+      gap:28px;
+    }
+
+    .card{
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding:22px;
+      text-align:center;
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:visible;
+    }
+
+    .img-wrap{
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      margin: -72px auto 12px;
+      overflow:hidden;
+      box-shadow: 0 18px 40px rgba(15,20,30,0.08);
+      border: 8px solid #fff;
+      background:linear-gradient(180deg,#fff,#f7f7f9);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .img-wrap img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .card h3{
+      margin:6px 0 6px;
+      font-size:16px;
+      font-weight:700;
+    }
+    .card p.desc{
+      margin:0 0 12px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .price-row{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      margin-bottom:12px;
+    }
+    .price{
+      font-weight:800;
+      color:#1d1d23;
+      font-size:18px;
+    }
+    .price small{
+      display:block;
+      color:var(--muted);
+      font-size:12px;
+      font-weight:600;
+      margin-top:-4px;
+    }
+
+    .add{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 18px;
+      border-radius:12px;
+      background:linear-gradient(180deg,var(--pink), #ff7b97);
+      color:white;
+      font-weight:700;
+      border:none;
+      cursor:pointer;
+      box-shadow: 0 12px 30px rgba(255,87,127,0.20);
+      transition: transform .12s ease, box-shadow .12s;
+      font-size:13px;
+    }
+    .add:active{ 
+      transform: translateY(1px);
+    }
+    .add:hover{ 
+      box-shadow: 0 18px 40px rgba(255,87,127,0.22);
+    }
+
+    .currency{
+      position:absolute;
+      left:18px;
+      top:18px;
+      background:#fff;
+      padding:6px 10px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--muted);
+      font-size:13px;
+      border:1px solid rgba(200,200,210,0.6);
+    }
+
+        @media (max-width:1100px){
+      .grid{ 
+        grid-template-columns: repeat(3,1fr);
+      }
+    }
+    @media (max-width:880px){
+      .grid{ 
+        grid-template-columns: repeat(2,1fr); 
+      }
+      .hero h1{ 
+        font-size:36px; 
+      }
+    }
+    @media (max-width:520px){
+      .grid{ grid-template-columns: 1fr;
+            }
+      header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:12px;
+      }
+      .hero{
+        text-align:left;
+      }
+      .hero h1{
+         font-size:28px;
+         }
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="logo">AF</div>
+        <div>
+          <div style="font-weight:700">Artesianfood</div>
+          <div style="font-size:12px;color:var(--muted)">Healthy • Fresh • Tasty</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="">Home</a>
+        <a href="">About</a>
+        <a href="" style="font-weight:600;color:#111">Foods</a>
+        <a href="">Delivery</a>
+        <a href="">Blog</a>
+        <a href="">Contact</a>
+      </nav>
+
+      <div class="auth">
+        <a href="" style="font-size:14px;color:var(--muted);text-decoration:none">Log In</a>
+        <button class="btn-sign">Sign Up</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Choose Your <span class="accent">Food</span></h1>
+      <div style="height:8px"></div>
+    </section>
+
+    <div class="toolbar">
+      <div style="color:#6b6b75;font-size:14px;" >Showing Result 1-8 of 15</div>
+      <div class="sort">
+        <label style="font-size:13px;color:var(--muted);margin-right:8px">Default sorting</label>
+        <select style="border:none;background:transparent;font-weight:600;outline:none">
+          <option>Default sorting</option>
+          <option>Price low to high</option>
+          <option>Price high to low</option>
+        </select>
+      </div>
+    </div>
+
+    <main class="grid">
+           <article class="card">
+        <div class="img-wrap" style="margin-top: 10px;">
+          <img src="https://images.unsplash.com/photo-1544986581-efac024faf62?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60&w=600" alt="Vegetable Salad">
+        </div>
+        <h3>Vegetable Salad</h3>
+        <p class="desc">Fresh vegetable salad</p>
+        <div class="price-row">
+          <div>
+            <div class="price">$15.69</div>
+            <small style="color:var(--muted)">per serving</small>
+          </div>
+        </div>
+        <button class="add">Add To Cart 🛒</button>
+      </article>
+
+      <article class="card">
+        <div class="img-wrap" style="margin-top: 10px;">
+          <img src="https://www.savorynothings.com/wp-content/uploads/2021/04/how-to-cut-a-pineapple-image-sq.jpg" alt="Sliced Pineapple">
+        </div>
+        <h3>Sliced Pineapple</h3>
+        <p class="desc">Bowl of fresh sliced pineapple</p>
+        <div class="price-row">
+          <div>
+            <div class="price">$9.69</div>
+            <small style="color:var(--muted)">&nbsp;</small>
+          </div>
+        </div>
+        <button class="add">Add To Cart 🛒</button>
+      </article>
+
+      <article class="card">
+        <div class="img-wrap" style="margin-top: 10px;">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60&w=600" alt="Egg Bowl">
+        </div>
+        <h3>Egg Bowl</h3>
+        <p class="desc">Fresh vegetable salad</p>
+        <div class="price-row">
+          <div>
+            <div class="price">$18.50</div>
+            <small style="color:var(--muted)">popular</small>
+          </div>
+        </div>
+        <button class="add">Add To Cart 🛒</button>
+      </article>
+
+      <article class="card">
+        <div class="img-wrap" style="margin-top: 10px;">
+          <img src="https://media.istockphoto.com/id/1360213369/photo/roast-prawns-shrimps-in-a-pan-with-herbs-and-garlic-dark-wooden-background-top-view.jpg?s=612x612&w=0&k=20&c=-g94QFPwU4ElLBFzEVZpiajAvJZlgL2QNUvuGPRdQfQ=" alt="Cooked Seafoods">
+        </div>
+        <h3>Cooked Seafoods</h3>
+        <p class="desc">Fresh vegetable salad</p>
+        <div class="price-row">
+          <div>
+            <div class="price">$20.50</div>
+            <small style="color:var(--muted)">&nbsp;</small>
+          </div>
+        </div>
+        <button class="add">Add To Cart 🛒</button>
+      </article>
+
+      <article class="card" style="margin-top: 80px;">
+        <div class="img-wrap">
+          <img src="https://cdn.nutritioninthekitch.com/wp-content/uploads/2020/05/IMG_6942-720x720.jpg" alt="Veg Salad">
+        </div>
+        <h3>Vegetable Salad</h3>
+        <p class="desc">Fresh vegetable salad</p>
+        <div class="price-row">
+          <div>
+            <div class="price">$15.69</div>
+            <small style="color:var(--muted)">&nbsp;</small>
+          </div>
+        </div>
+        <button class="add">Add To Cart 🛒</button>
+      </article>
+
+      <article class="card">
+        <div class="img-wrap" style="margin-top: 10px;">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60&w=600" alt="Sliced Pine">
+        </div>
+        <h3>Sliced Pineapple</h3>
+        <p class="desc">Bowl of fresh sliced pineapple</p>
+        <div class="price-row">
+          <div>
+            <div class="price">$9.69</div>
+            <small style="color:var(--muted)">&nbsp;</small>
+          </div>
+        </div>
+        <button class="add">Add To Cart 🛒</button>
+      </article>
+
+      <article class="card">
+        <div class="img-wrap" style="margin-top: 10px;">
+          <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60&w=600" alt="Egg Bowl 2">
+        </div>
+        <h3>Egg Bowl</h3>
+        <p class="desc">Fresh vegetable salad</p>
+        <div class="price-row">
+          <div>
+            <div class="price">$18.50</div>
+            <small style="color:var(--muted)">&nbsp;</small>
+          </div>
+        </div>
+        <button class="add">Add To Cart 🛒</button>
+      </article>
+
+      <article class="card">
+        <div class="img-wrap" style="margin-top: 10px;">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60&w=600" alt="Seafoods Bowl">
+        </div>
+        <h3>Cooked Seafoods</h3>
+        <p class="desc">Fresh vegetable salad</p>
+        <div class="price-row">
+          <div>
+            <div class="price">$20.50</div>
+            <small style="color:var(--muted)">&nbsp;</small>
+          </div>
+        </div>
+        <button class="add">Add To Cart 🛒</button>
+      </article>
+    </main>
+
+  </div>
+  </body>
+</html>
